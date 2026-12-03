@@ -64,6 +64,7 @@ For production, use HTTPS, a long random `SESSION_SECRET`, and a strong unique `
 ## Implemented
 
 - Responsive home, category, product detail, cart, checkout, order tracking, and authenticated admin screens.
+- English/Urdu storefront language switch with saved preference, Urdu interface copy, RTL layout, Nastaliq font fallback, and editable Urdu product names/descriptions.
 - Admin overview, order search/details/status transitions, advance-payment verification, printable order slips, product create/edit/archive, per-variant stock adjustments/history, date-range profit summary, CSV/print exports, expenses, and store settings.
 - SQLite migration and typed demo catalog; Zod validation, parameterized SQL, secure HTTP-only SQLite sessions, CSRF, Helmet security headers, and rate-limited orders/login.
 - Atomic stock reservations, idempotent order keys, order-time price/cost snapshots, guarded transitions (advance orders require verified payment), and audit records.

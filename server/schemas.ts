@@ -30,6 +30,7 @@ export const paymentVerificationSchema = z.object({
 
 export const productSchema = z.object({
   name: z.string().trim().min(2).max(120),
+  nameUr: z.string().trim().max(120).default(''),
   slug: z.string().trim().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).max(140),
   sku: z.string().trim().min(2).max(60),
   department: z.string().trim().min(2).max(40),
@@ -39,6 +40,7 @@ export const productSchema = z.object({
   cost: z.number().int().min(0).max(10000000),
   compareAt: z.number().int().min(0).max(10000000).optional(),
   description: z.string().trim().min(2).max(2000),
+  descriptionUr: z.string().trim().max(2000).default(''),
   image: z.string().url().max(1000),
   image2: z.string().url().max(1000).optional(),
   alt: z.string().trim().min(2).max(300),

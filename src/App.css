@@ -319,7 +319,7 @@
   .desktop-nav { gap: 15px; }
   .desktop-nav a { font-size: 10px; }
   .header-actions { gap: 10px; }
-  .locale-btn { display: none; }
+  .locale-btn { display: inline-flex; }
   .hero { min-height: 510px; }
   .category-grid { grid-template-rows: 205px 205px; }
   .product-layout { gap: 35px; }
@@ -463,6 +463,29 @@
   .report-breakdown > div:last-child { grid-column: 1/-1; }
   .admin-bottom-grid { grid-template-columns: 1fr; }
   .admin-bottom-grid > article { padding: 15px; }
+}
+
+html[dir='rtl'] .hero-content,
+html[dir='rtl'] .product-details,
+html[dir='rtl'] .checkout-form,
+html[dir='rtl'] .track-page,
+html[dir='rtl'] .footer-grid { direction: rtl; }
+html[dir='rtl'] .hero-controls { right: auto; left: max(44px, calc((100% - 1320px)/2)); }
+html[dir='rtl'] .hero-index { left: auto; right: max(44px, calc((100% - 1320px)/2)); }
+html[dir='rtl'] .tile-label { left: 18px; right: 20px; }
+html[dir='rtl'] .editorial-number { right: auto; left: 25px; }
+html[dir='rtl'] .cart-count { right: auto; left: -4px; }
+html[dir='rtl'] .mobile-drawer { left: auto; right: 0; transform: translateX(100%); }
+html[dir='rtl'] .is-open .mobile-drawer { transform: none; }
+html[lang='ur'] body *:not(.wordmark):not(.wordmark *) {
+  font-family: 'Noto Nastaliq Urdu', 'Noto Naskh Arabic', 'Noto Sans Arabic', sans-serif;
+  letter-spacing: normal;
+}
+html[lang='ur'] .wordmark { direction: ltr; }
+
+@media (max-width: 760px) {
+  html[dir='rtl'] .hero-controls { left: 18px; right: auto; }
+  html[dir='rtl'] .hero-index { right: 18px; left: auto; }
 }
 @media (max-width: 380px) {
   .page-width { width: calc(100% - 28px); }

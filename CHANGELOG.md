@@ -3,6 +3,9 @@
 ## Initial Shoe Point project
 
 Follow-up:
+- Added a persistent English/Urdu storefront switch with translated customer-facing UI, RTL direction, and Urdu font fallback.
+- Added admin-editable Urdu product names and descriptions, persisted through SQLite migration `003_urdu_product_content.sql` and returned by the public catalog API.
+- Added `src/i18n.tsx`, `src/i18n-context.ts`, and `src/useLanguage.ts` for language state and translations.
 - Admin sign-in distinguishes missing `ADMIN_PASSWORD` configuration from an incorrect password and reports API connection errors.
 - Admin sign-in tests cover missing configuration, invalid password, and successful login.
 - Added admin modules for order search/details/status and advance-payment verification, printable slips, catalog create/edit/archive, inventory adjustment history, expenses, date-range profit reports, exports, and store settings.
@@ -14,6 +17,7 @@ Added:
 - `docs/ADMIN_GUIDE.md`
 - `docs/NOTIFICATIONS.md`
 - `migrations/001_initial.sql`
+- `migrations/003_urdu_product_content.sql`
 - `server/app.ts`
 - `server/db.ts`
 - `server/env.ts`

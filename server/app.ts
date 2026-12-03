@@ -114,30 +114,32 @@ export function createApp(db: Database.Database): express.Express {
     return result
   }
   const productRows = (publishedOnly: boolean) => {
-    const rows = db.prepare(`SELECT p.id, p.slug, p.name, p.sku, p.department, p.category, p.type,
+    const rows = db.prepare(`SELECT p.id, p.slug, p.name, p.name_ur, p.sku, p.department, p.category, p.type,
       p.price_paisa, p.cost_paisa, p.compare_at_paisa, p.description, p.image_url, p.image_2_url,
-      p.alt_text, p.colour, p.swatch, p.material, p.badge, p.status,
+      p.description_ur, p.alt_text, p.colour, p.swatch, p.material, p.badge, p.status,
       v.size, v.stock
       FROM products p LEFT JOIN variants v ON v.product_id = p.id AND v.active = 1
       ${publishedOnly ? "WHERE p.status = 'published'" : ''}
       ORDER BY p.name, v.size`).all() as {
-        id: string; slug: string; name: string; sku: string; department: string; category: string; type: string
+        id: string; slug: string; name: string; name_ur: string; sku: string; department: string; category: string; type: string
         price_paisa: number; cost_paisa: number; compare_at_paisa: number | null; description: string
+        description_ur: string
         image_url: string; image_2_url: string | null; alt_text: string; colour: string; swatch: string
         material: string; badge: string | null; status: string; size: string | null; stock: number | null
       }[]
     const grouped = new Map<string, {
-      id: string; slug: string; name: string; sku: string; department: string; category: string; type: string
+      id: string; slug: string; name: string; nameUr: string; sku: string; department: string; category: string; type: string
       price: number; cost: number; compareAt?: number; description: string; image: string; image2: string
+      descriptionUr: string
       alt: string; colour: string; swatch: string; material: string; badge?: string; status: string
       sizes: string[]; stock: number
     }>()
     for (const row of rows) {
       const current = grouped.get(row.id) ?? {
-        id: row.id, slug: row.slug, name: row.name, sku: row.sku, department: row.department,
+        id: row.id, slug: row.slug, name: row.name, nameUr: row.name_ur, sku: row.sku, department: row.department,
         category: row.category, type: row.type, price: row.price_paisa / 100, cost: row.cost_paisa / 100,
         ...(row.compare_at_paisa === null ? {} : { compareAt: row.compare_at_paisa / 100 }),
-        description: row.description, image: row.image_url, image2: row.image_2_url ?? row.image_url,
+        description: row.description, descriptionUr: row.description_ur, image: row.image_url, image2: row.image_2_url ?? row.image_url,
         alt: row.alt_text, colour: row.colour, swatch: row.swatch, material: row.material,
         ...(row.badge ? { badge: row.badge } : {}), status: row.status, sizes: [], stock: 0,
       }
@@ -254,12 +256,12 @@ export function createApp(db: Database.Database): express.Express {
       const product = parsed.data
       const id = crypto.randomUUID()
       const save = db.transaction(() => {
-        db.prepare(`INSERT INTO products(id, slug, name, sku, department, category, type, price_paisa, cost_paisa,
-          compare_at_paisa, description, image_url, image_2_url, alt_text, colour, swatch, material, status, badge)
-          VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).run(
-          id, product.slug, product.name, product.sku, product.department, product.category, product.type,
+        db.prepare(`INSERT INTO products(id, slug, name, name_ur, sku, department, category, type, price_paisa, cost_paisa,
+          compare_at_paisa, description, description_ur, image_url, image_2_url, alt_text, colour, swatch, material, status, badge)
+          VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).run(
+          id, product.slug, product.name, product.nameUr, product.sku, product.department, product.category, product.type,
           product.price * 100, product.cost * 100, product.compareAt ? product.compareAt * 100 : null,
-          product.description, product.image, product.image2 ?? product.image, product.alt, product.colour,
+          product.description, product.descriptionUr, product.image, product.image2 ?? product.image, product.alt, product.colour,
           product.swatch, product.material, product.status, product.badge ?? null,
         )
         const variant = db.prepare(`INSERT INTO variants(id, product_id, size, colour, stock, low_stock_threshold, active)
@@ -279,12 +281,12 @@ export function createApp(db: Database.Database): express.Express {
     try {
       const product = parsed.data
       const save = db.transaction(() => {
-        const updated = db.prepare(`UPDATE products SET slug = ?, name = ?, sku = ?, department = ?, category = ?, type = ?,
-          price_paisa = ?, cost_paisa = ?, compare_at_paisa = ?, description = ?, image_url = ?, image_2_url = ?,
+        const updated = db.prepare(`UPDATE products SET slug = ?, name = ?, name_ur = ?, sku = ?, department = ?, category = ?, type = ?,
+          price_paisa = ?, cost_paisa = ?, compare_at_paisa = ?, description = ?, description_ur = ?, image_url = ?, image_2_url = ?,
           alt_text = ?, colour = ?, swatch = ?, material = ?, status = ?, badge = ? WHERE id = ?`).run(
-          product.slug, product.name, product.sku, product.department, product.category, product.type,
+          product.slug, product.name, product.nameUr, product.sku, product.department, product.category, product.type,
           product.price * 100, product.cost * 100, product.compareAt ? product.compareAt * 100 : null,
-          product.description, product.image, product.image2 ?? product.image, product.alt, product.colour,
+          product.description, product.descriptionUr, product.image, product.image2 ?? product.image, product.alt, product.colour,
           product.swatch, product.material, product.status, product.badge ?? null, req.params.id,
         )
         if (updated.changes !== 1) throw new Error('Product not found')

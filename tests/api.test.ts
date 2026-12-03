@@ -86,12 +86,16 @@ describe('admin access', () => {
     await client.post('/api/admin/login').set('x-csrf-token', csrf.body.token).send({ password: 'test-secret' }).expect(200)
     csrf = await client.get('/api/admin/csrf-token')
     const product = {
-      name: 'Test Product', slug: 'test-product', sku: 'SP-TEST-001', department: 'Men', category: 'Sneakers',
-      type: 'Shoes', price: 5000, cost: 2000, description: 'Test description', image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff',
+      name: 'Test Product', nameUr: 'آزمائشی پروڈکٹ', slug: 'test-product', sku: 'SP-TEST-001', department: 'Men', category: 'Sneakers',
+      type: 'Shoes', price: 5000, cost: 2000, description: 'Test description', descriptionUr: 'آزمائشی تفصیل', image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff',
       alt: 'Test shoe image', colour: 'Black', swatch: '#111111', material: 'Leather',
       sizes: ['40', '41'], stocks: [2, 3], status: 'published',
     }
     const created = await client.post('/api/admin/products').set('x-csrf-token', csrf.body.token).send(product).expect(201)
+    const publicProduct = (await request(app).get('/api/products').expect(200)).body.find((item: { id: string }) => item.id === created.body.id)
+    expect(publicProduct.nameUr).toBe('آزمائشی پروڈکٹ')
+    expect(publicProduct.descriptionUr).toBe('آزمائشی تفصیل')
+    expect(publicProduct).not.toHaveProperty('cost')
     const inventory = await client.get('/api/admin/inventory').expect(200)
     const variant = inventory.body.find((item: { productId: string; size: string }) => item.productId === created.body.id && item.size === '40')
     expect(variant.stock).toBe(2)

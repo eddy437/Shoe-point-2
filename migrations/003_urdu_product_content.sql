@@ -1,0 +1,2 @@
+ALTER TABLE products ADD COLUMN name_ur TEXT NOT NULL DEFAULT '';
+ALTER TABLE products ADD COLUMN description_ur TEXT NOT NULL DEFAULT '';
