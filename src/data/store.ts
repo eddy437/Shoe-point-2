@@ -1,5 +1,7 @@
 export type Product = {
   id: string
+  status?: 'draft' | 'published' | 'archived'
+  cost?: number
   slug: string
   name: string
   department: string
@@ -17,6 +19,7 @@ export type Product = {
   swatch: string
   material: string
   sizes: string[]
+  stocks?: number[]
   stock: number
 }
 
@@ -28,6 +31,7 @@ export const settings = {
   hours: 'Opening hours — please confirm with the store',
   freeDeliveryThreshold: 5000,
   deliveryFee: 250,
+  advanceAmount: 1000,
   mapUrl: 'https://maps.google.com/?q=Shandar+Chowk,+Jhelum,+Pakistan',
   mapEmbed: 'https://maps.google.com/maps?q=Shandar%20Chowk%2C%20Jhelum%2C%20Pakistan&t=&z=14&ie=UTF8&iwloc=&output=embed',
   socials: { instagram: '', facebook: '' },

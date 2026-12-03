@@ -63,13 +63,15 @@ For production, use HTTPS, a long random `SESSION_SECRET`, and a strong unique `
 
 ## Implemented
 
-- Responsive home, category, product detail, cart, checkout, order tracking, and staff overview pages.
+- Responsive home, category, product detail, cart, checkout, order tracking, and authenticated admin screens.
+- Admin overview, order search/details/status transitions, advance-payment verification, printable order slips, product create/edit/archive, per-variant stock adjustments/history, date-range profit summary, CSV/print exports, expenses, and store settings.
 - SQLite migration and typed demo catalog; Zod validation, parameterized SQL, secure HTTP-only SQLite sessions, CSRF, Helmet security headers, and rate-limited orders/login.
-- Atomic stock reservations, idempotent order keys, price/cost snapshots, guarded order stages, audit records, tested integer minor-unit profit math, and overview CSV export.
+- Atomic stock reservations, idempotent order keys, order-time price/cost snapshots, guarded transitions (advance orders require verified payment), and audit records.
+- `npm run build`, `npm run lint`, and `npm test` verify the project.
 
 ## Not yet production-complete
 
-Full admin catalog/inventory/settings workflows, role-based staff permissions, comprehensive sales/profit report dimensions and exports, expense entry, messaging delivery/retries, reviews and Q&A moderation, payment verification, upload/optimization pipeline, self-hosted fonts, complete SEO metadata/sitemap, and production monitoring are not included. Do not accept advance payments until payment handling and reconciliation are implemented and verified. See `docs/ADMIN_GUIDE.md` and `docs/NOTIFICATIONS.md`.
+Role-based staff accounts, POS/counter sales, payment-provider verification (staff currently verify a submitted advance-payment reference manually), messaging delivery/retries, review and Q&A moderation, advanced report breakdowns, image upload/optimization, self-hosted fonts, full dynamic SEO/sitemap, and production monitoring are not included. Settings are persisted in SQLite but only the configured admin UI reads them at present; a public storefront settings API is not enabled. Do not accept advance payments until payment account details, reconciliation, and secure notification/payment flows are implemented and verified. See `docs/ADMIN_GUIDE.md` and `docs/NOTIFICATIONS.md`.
 
 ## Shop-specific details to replace
 

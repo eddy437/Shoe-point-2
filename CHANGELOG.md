@@ -2,6 +2,12 @@
 
 ## Initial Shoe Point project
 
+Follow-up:
+- Admin sign-in distinguishes missing `ADMIN_PASSWORD` configuration from an incorrect password and reports API connection errors.
+- Admin sign-in tests cover missing configuration, invalid password, and successful login.
+- Added admin modules for order search/details/status and advance-payment verification, printable slips, catalog create/edit/archive, inventory adjustment history, expenses, date-range profit reports, exports, and store settings.
+- Added schema migration for payment references, variant activity, inventory adjustments, and persisted store settings.
+
 Added:
 - `.env.example`
 - `CHANGELOG.md`
